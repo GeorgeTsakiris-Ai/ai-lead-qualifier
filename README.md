@@ -1,10 +1,10 @@
-#  AI Lead Qualifier
+# 🤖 AI Lead Qualifier
 
 A Python-powered AI system that automatically qualifies inbound B2B leads using OpenAI GPT. Each lead receives a **score (1–100)**, a **tier (Hot / Warm / Cold)**, a **reasoning summary**, a **recommended next action**, and **key signals** — all generated instantly.
 
 ---
 
-##  What It Does
+## 🎯 What It Does
 
 | Input | Output |
 |---|---|
@@ -14,7 +14,7 @@ A Python-powered AI system that automatically qualifies inbound B2B leads using 
 
 ---
 
-##  Quickstart
+## 🚀 Quickstart
 
 ### 1. Clone the repo
 ```bash
@@ -39,7 +39,7 @@ python lead_qualifier.py
 
 ---
 
-##  Example Output
+## 📊 Example Output
 
 ```
 =================================================================
@@ -58,7 +58,7 @@ Full results with reasoning are saved to `outputs/qualified_leads.json`.
 
 ---
 
-##  Customize Your Leads
+## 🔧 Customize Your Leads
 
 Edit the `SAMPLE_LEADS` list in `lead_qualifier.py` with your own lead data:
 
@@ -79,7 +79,7 @@ SAMPLE_LEADS = [
 
 ---
 
-##  Project Structure
+## 🗂️ Project Structure
 
 ```
 ai-lead-qualifier/
@@ -92,7 +92,7 @@ ai-lead-qualifier/
 
 ---
 
-##  How It Works
+## 🧠 How It Works
 
 1. Each lead's profile is formatted and sent to **GPT-4o-mini** via the OpenAI API
 2. A structured system prompt instructs the model to act as a B2B sales qualification expert
@@ -101,7 +101,7 @@ ai-lead-qualifier/
 
 ---
 
-##  Use Cases
+## 💡 Use Cases
 
 - Qualify leads from CRM exports before sales calls
 - Automate SDR triage for high-volume inbound pipelines
@@ -110,7 +110,7 @@ ai-lead-qualifier/
 
 ---
 
-##  Tech Stack
+## 📦 Tech Stack
 
 - **Python 3.10+**
 - **OpenAI API** (GPT-4o-mini)
