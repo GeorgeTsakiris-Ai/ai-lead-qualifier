@@ -8,9 +8,24 @@ Outputs a qualification score, reasoning, and recommended next action.
 import os
 import json
 import csv
-from openai import OpenAI
 
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+def validate_result(data):
+    if not isinstance(data, dict):
+        raise ValueError("Expected a JSON object")
+    score = data.get("score")
+    if type(score) is not int or not 1 <= score <= 100:
+        raise ValueError("Invalid lead score")
+    for key in ("reasoning", "next_action"):
+        if not isinstance(data.get(key), str) or not data[key].strip():
+            raise ValueError("Missing " + key)
+    signals = data.get("key_signals")
+    if not isinstance(signals, list) or not all(isinstance(x, str) and x.strip() for x in signals):
+        raise ValueError("Invalid signals")
+    tier = "Hot" if score >= 70 else "Warm" if score >= 40 else "Cold"
+    return dict(score=score, tier=tier, reasoning=data["reasoning"],
+                next_action=data["next_action"], key_signals=signals)
+
 
 SYSTEM_PROMPT = """
 You are an expert B2B sales qualification AI. Your job is to analyze a lead's profile
@@ -37,6 +52,8 @@ def qualify_lead(lead: dict) -> dict:
 
     lead_summary = "\n".join([f"{k}: {v}" for k, v in lead.items()])
 
+    from openai import OpenAI
+    client = OpenAI()
     response = client.chat.completions.create(
         model="gpt-4o-mini",
         messages=[
@@ -55,7 +72,7 @@ def qualify_lead(lead: dict) -> dict:
             raw = raw[4:]
 
     result = json.loads(raw)
-    return result
+    return validate_result(result)
 
 
 def process_leads(leads: list[dict]) -> list[dict]:
@@ -146,4 +163,5 @@ if __name__ == "__main__":
     results = process_leads(SAMPLE_LEADS)
     print_summary(results)
     save_results(results)
+
 
